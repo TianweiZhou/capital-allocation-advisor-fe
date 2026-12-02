@@ -19,6 +19,18 @@ Start the API from the backend repo (local Chronos-2, free, no AWS):
 .venv/bin/python services/advisor_api/dev_server.py
 ```
 
+## Pages
+
+| URL | For | What it does |
+|---|---|---|
+| `#/` | one company | Upload one history (and plan) file, get the full scenario report. |
+| `#/pitch` | business pitch | Upload a portfolio (many companies in one file): recommendation split, runway alerts, sortable company table, plain-language detail per company, Excel CSV download. |
+| `#/academic` | academic presentation | Same upload plus an optional answer key: method, pooled marketing effect, backtest error, right move % and regret, confusion matrix, benchmark tables, company explorer, limitations. |
+
+Both portfolio pages share one upload, so you can switch between them without re-running. **Save results** downloads
+the full result as JSON; **or load saved results** reopens it without the API (a backup for live demos).
+Benchmark tables on the academic page are fixed numbers from the backend's evaluation scripts (`src/batch/benchmarks.ts`).
+
 ## Configuration (`.env.local`, never committed)
 
 | Variable | Meaning |
@@ -37,5 +49,6 @@ Uploaded data is sent only to the Advisor API and is not stored.
 
 ## API contract
 
-`POST {VITE_API_URL}` with `{"history_csv": "...", "plan_csv": "...", "code": "..."}` returns the report JSON
+`POST {VITE_API_URL}` with `{"history_csv": "...", "plan_csv": "...", "code": "..."}` returns the report JSON.
+Add `"mode": "batch"` (and optionally `"answer_key_csv"`) for many companies in one upload; files need a `company_id` column
 described in `src/types.ts`. Errors return `{"error": "..."}` with status 400 (bad input), 401 (access code) or 500.

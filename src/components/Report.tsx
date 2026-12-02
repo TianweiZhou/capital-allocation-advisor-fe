@@ -41,8 +41,8 @@ export default function Report({ r, onReset }: { r: R; onReset: () => void }) {
           <p className="muted small">Answer key in the plan file says: <b>{r.scenarios.find((s) => s.move === r.answer_key!.move)?.label}</b> ({r.answer_key.matches ? 'match' : 'mismatch'}).</p>
         )}
         <div className="stats">
-          <div><span>Growth next quarter</span><b>{pct(r.highlights.growth_min)} – {pct(r.highlights.growth_max)}</b><small>target {pct(r.targets.growth, 0)}</small></div>
-          <div><span>Runway after next quarter</span><b>{r.highlights.runway_min === null ? '—' : `${r.highlights.runway_min.toFixed(1)} – ${r.highlights.runway_max!.toFixed(1)}`}</b><small>months, minimum {r.targets.min_runway_months}</small></div>
+          <div><span>Growth (incl. delayed effect)</span><b>{pct(r.highlights.growth_min)} – {pct(r.highlights.growth_max)}</b><small>target {pct(r.targets.growth, 0)}</small></div>
+          <div><span>Lowest runway next quarter</span><b>{r.highlights.runway_min === null ? '—' : `${r.highlights.runway_min.toFixed(1)} – ${r.highlights.runway_max!.toFixed(1)}`}</b><small>months, minimum {r.targets.min_runway_months}</small></div>
           <div><span>Marketing effect by month {f[f.length - 1]}</span><b>{signedMoney(r.highlights.marketing_effect_final_month)}</b><small>MRR, +40% vs −40%</small></div>
         </div>
       </section>
@@ -105,18 +105,19 @@ export default function Report({ r, onReset }: { r: R; onReset: () => void }) {
       </section>
 
       <section className="card">
-        <h3>Next quarter: growth and runway</h3>
+        <h3>Next quarter: score, growth and runway</h3>
         <p className="muted">
-          Growth = next quarter revenue ÷ last quarter revenue − 1. Net burn = marketing + other costs + COGS − MRR.
-          Runway = cash at the end of the quarter ÷ that month's net burn (no fundraising included).
+          Growth = (next quarter revenue + the move's extra revenue the quarter after, vs hold) ÷ last quarter revenue − 1.
+          Runway = cash ÷ average net burn of the last 3 months (lowest in the quarter, no fundraising).
+          Score = the team's score (growth, runway, bonuses and penalties), averaged over the likely range. Highest wins.
         </p>
         <div className="grid2">
           <table>
-            <thead><tr><th>Move</th><th className="num">Growth</th><th className="num">Runway</th><th>Growth ≥ {pct(r.targets.growth, 0)}</th><th>Runway ≥ {r.targets.min_runway_months}</th></tr></thead>
+            <thead><tr><th>Move</th><th className="num">Score</th><th className="num">Growth</th><th className="num">Runway</th><th>Growth ≥ {pct(r.targets.growth, 0)}</th><th>Runway ≥ {r.targets.min_runway_months}</th></tr></thead>
             <tbody>
               {r.scenarios.map((s) => (
                 <tr key={s.move} className={s.move === rec.move ? 'chosen' : ''}>
-                  <td>{s.label}</td><td className="num">{pct(s.next_quarter.growth)}</td>
+                  <td>{s.label}</td><td className="num">{s.next_quarter.expected_score?.toFixed(1) ?? '—'}</td><td className="num">{pct(s.next_quarter.growth)}</td>
                   <td className="num">{s.next_quarter.runway_months === null ? '∞' : s.next_quarter.runway_months.toFixed(1)}</td>
                   <td><Yes ok={s.next_quarter.meets_growth} /></td><td><Yes ok={s.next_quarter.meets_runway} /></td>
                 </tr>

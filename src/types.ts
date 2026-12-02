@@ -3,10 +3,13 @@
 export type MoveKey = 'minus40' | 'minus20' | 'hold' | 'plus20' | 'plus40'
 
 export interface NextQuarter {
-  growth: number
+  growth: number // team definition: next quarter revenue + the move's extra revenue in the quarter after, vs last quarter
+  growth_next_quarter_only?: number
+  expected_score?: number // team score averaged over low / middle / high forecasts; highest wins
+  score_low_mid_high?: number[]
   net_burn: number
   cash_end: number
-  runway_months: number | null // null = not burning cash
+  runway_months: number | null // lowest runway in the next quarter; null = not burning cash
   meets_growth: boolean
   meets_runway: boolean
 }
