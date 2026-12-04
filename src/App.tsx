@@ -65,7 +65,7 @@ export default function App() {
         <main className="wide"><Academic result={batch} busy={busy} onRun={runBatch} onLoadSaved={loadSaved} onReset={resetBatch} /></main>
       )}
       {page === 'pitch' && (
-        <main className="wide"><Pitch result={batch} busy={busy} onRun={runBatch} onLoadSaved={loadSaved} onReset={resetBatch} /></main>
+        <main className="pitch-page"><Pitch result={batch} busy={busy} onRun={runBatch} onLoadSaved={loadSaved} onReset={resetBatch} /></main>
       )}
       {page === 'single' && (
         <main>
