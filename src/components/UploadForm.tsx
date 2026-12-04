@@ -6,7 +6,7 @@ interface Props {
   onSubmit: (history: File, plan: File | null, code: string) => void
 }
 
-function FilePicker(props: { label: string; hint: string; file: File | null; onChange: (f: File | null) => void; optional?: boolean }) {
+export function FilePicker(props: { label: string; hint: string; file: File | null; onChange: (f: File | null) => void; optional?: boolean; accept?: string }) {
   const [over, setOver] = useState(false)
   return (
     <label
@@ -15,7 +15,7 @@ function FilePicker(props: { label: string; hint: string; file: File | null; onC
       onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); props.onChange(e.dataTransfer.files[0] ?? null) }}
     >
-      <input type="file" accept=".csv,text/csv" onChange={(e) => props.onChange(e.target.files?.[0] ?? null)} />
+      <input type="file" accept={props.accept ?? ".csv,text/csv"} onChange={(e) => props.onChange(e.target.files?.[0] ?? null)} />
       <span className="drop-title">
         {props.label} {props.optional && <span className="muted">(optional)</span>}
       </span>

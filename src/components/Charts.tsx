@@ -101,7 +101,7 @@ export function DecisionChart({ r }: { r: Report }) {
               : `Runway: ${Number(c.parsed.y).toFixed(1)} months (min ${min_runway_months})` } },
           },
           scales: {
-            y: { position: 'left', min: 0, suggestedMax: growth * 100 * 1.4, title: { display: true, text: 'Growth next quarter (%)' } },
+            y: { position: 'left', min: 0, suggestedMax: growth * 100 * 1.4, title: { display: true, text: 'Growth incl. delayed effect (%)' } },
             y2: { position: 'right', min: 0, suggestedMax: 40, grid: { drawOnChartArea: false },
               title: { display: true, text: 'Runway (months, capped at 40)' } },
           },
@@ -109,9 +109,9 @@ export function DecisionChart({ r }: { r: Report }) {
         data={{
           labels: r.scenarios.map((s) => s.label),
           datasets: [
-            { label: `Growth next quarter (target ${(growth * 100).toFixed(0)}%)`, data: growthPts,
+            { label: `Growth (target ${(growth * 100).toFixed(0)}%)`, data: growthPts,
               backgroundColor: '#2563eb', yAxisID: 'y' },
-            { label: `Runway (minimum ${min_runway_months} months)`, data: runway, backgroundColor: '#f59e0b', yAxisID: 'y2' },
+            { label: `Lowest runway (minimum ${min_runway_months} months)`, data: runway, backgroundColor: '#f59e0b', yAxisID: 'y2' },
           ],
         }}
       />
