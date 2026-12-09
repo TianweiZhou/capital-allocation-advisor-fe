@@ -6,6 +6,7 @@ import { hexA, money, shortMoney } from '../format'
 import { MOVE_COLOR, MOVE_KEYS, MOVE_LABEL, type BatchCompany, type MoveKey } from './types'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Filler, Legend, Tooltip)
+ChartJS.defaults.font.family = "'Geist Variable', system-ui, sans-serif"
 
 const GRAY = '#9ca3af'
 

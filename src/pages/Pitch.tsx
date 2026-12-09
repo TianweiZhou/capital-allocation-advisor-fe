@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import BatchUpload, { type BatchFiles } from '../batch/BatchUpload'
+import type { BatchFiles } from '../batch/BatchUpload'
+import PitchUpload from '../batch/PitchUpload'
 import { TEST_SET } from '../batch/benchmarks'
 import { CompanyChart } from '../batch/charts'
 import CompanyPage from '../batch/CompanyPage'
@@ -196,7 +197,7 @@ function Landing({ busy, onRun, onLoadSaved }: Omit<Props, 'result' | 'onReset'>
       <section className="p-band p-upload" id="upload">
         <h2 className="p-reveal">Upload your portfolio</h2>
         <p className="p-lede small p-reveal">One CSV with every company’s monthly history. Add next quarter’s plan if you have one.</p>
-        <div className="p-reveal"><BatchUpload busy={busy} submitLabel="Analyse portfolio" onSubmit={onRun} onLoadSaved={onLoadSaved} /></div>
+        <div className="p-reveal"><PitchUpload busy={busy} onSubmit={onRun} onLoadSaved={onLoadSaved} /></div>
       </section>
 
       <section className="p-band p-how">
