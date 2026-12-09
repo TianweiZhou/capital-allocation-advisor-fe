@@ -9,6 +9,13 @@ export const MOVE_COLOR: Record<MoveKey, string> = {
   minus40: '#b4462b', minus20: '#e08a3c', hold: '#64748b', plus20: '#3a8f6b', plus40: '#1f6f8b',
 }
 
+/** Plain-language action for each move. */
+export const ACTION: Record<MoveKey, string> = {
+  minus40: 'Cut marketing by 40%', minus20: 'Cut marketing by 20%', hold: 'Keep marketing as planned',
+  plus20: 'Raise marketing by 20%', plus40: 'Raise marketing by 40%',
+}
+export const companyHref = (id: string) => `#/pitch/company/${encodeURIComponent(id)}`
+
 export interface Path3 { low: number[]; mid: number[]; high: number[] }
 
 export interface BatchMove {

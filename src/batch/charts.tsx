@@ -2,17 +2,12 @@ import {
   BarElement, CategoryScale, Chart as ChartJS, Filler, Legend, LinearScale, LineElement, PointElement, Tooltip,
 } from 'chart.js'
 import { Bar, Line } from 'react-chartjs-2'
-import { money } from '../format'
+import { hexA, money, shortMoney } from '../format'
 import { MOVE_COLOR, MOVE_KEYS, MOVE_LABEL, type BatchCompany, type MoveKey } from './types'
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Filler, Legend, Tooltip)
 
 const GRAY = '#9ca3af'
-const hexA = (hex: string, a: number) => {
-  const n = parseInt(hex.slice(1), 16)
-  return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`
-}
-const shortMoney = (v: number) => (Math.abs(v) >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v / 1e3)}k`)
 
 /** MRR history + forecast. focus: recommended move and hold only (pitch); otherwise all five moves. */
 export function CompanyChart({ c, focus = false, height = 320 }: { c: BatchCompany; focus?: boolean; height?: number }) {
