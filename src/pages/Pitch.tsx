@@ -4,6 +4,7 @@ import { TEST_SET } from '../batch/benchmarks'
 import { CompanyChart } from '../batch/charts'
 import CompanyPage from '../batch/CompanyPage'
 import { jumpTo, scrollToEl, useReveal, useSmoothScroll } from '../batch/smooth'
+import WhyBlocks from '../batch/WhyBlocks'
 import DotField, { type FieldDot } from '../batch/DotField'
 import { downloadCsv, downloadJson } from '../batch/exports'
 import { useCountUp } from '../batch/motion'
@@ -190,11 +191,7 @@ function Landing({ busy, onRun, onLoadSaved }: Omit<Props, 'result' | 'onReset'>
         </figure>
       </section>
 
-      <section className="p-band p-proof">
-        <p className="p-reveal"><b>{pct(TEST_SET.right, 0)} right.</b> Best move picked for three in four companies on a 200-company test, where guessing gets one in five.</p>
-        <p className="p-reveal"><b>No training on your data.</b> Revenue forecasts come from Chronos-2, a pre-trained forecasting model.</p>
-        <p className="p-reveal"><b>Cash is calculated, not guessed.</b> Costs, burn and runway follow from the forecast and your plan.</p>
-      </section>
+      <WhyBlocks />
 
       <section className="p-band p-upload" id="upload">
         <h2 className="p-reveal">Upload your portfolio</h2>

@@ -172,11 +172,7 @@ main.pitch-page { max-width: none; margin: 0; padding: 0; }
 .dotfield-axis span:first-child::before { content: '← '; }
 .dotfield-axis span:last-child::after { content: ' →'; }
 
-/* proof, upload, how */
-.p-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 36px 0; }
-.p-proof p { margin: 0; padding: 0 28px; border-left: 1px solid var(--p-line); color: var(--p-soft); max-width: 36ch; }
-.p-proof p:first-child { padding-left: 0; border-left: 0; }
-.p-proof b { display: block; color: var(--p-ink); font-size: 1.15rem; margin-bottom: 4px; }
+/* upload, how */
 .pitch .batch-upload { background: var(--p-surface); border: 1px solid var(--p-line); border-radius: 16px; padding: 22px; margin: 0; }
 .pitch .drop { border-color: var(--p-line); border-radius: 12px; }
 .pitch .drop-filled, .pitch .drop-over { border-color: var(--p-ink); background: transparent; }
@@ -230,6 +226,62 @@ main.pitch-page { max-width: none; margin: 0; padding: 0; }
 .p-trust > p { font-size: 1.2rem; max-width: 56ch; margin: 0; color: var(--p-soft); }
 .p-trust > p b { color: var(--p-ink); }
 .p-trust .p-actions { margin-top: 0; }
+
+/* "Why Pacemaker?": pinned headline, blocks light up as they scroll past */
+.wb { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; padding: 40px 0 24px; }
+.wb-pin { position: sticky; top: 110px; }
+.pitch .wb-pin h2 { font-size: clamp(2.6rem, 4.8vw, 4.4rem); line-height: 0.92; letter-spacing: -0.05em; margin: 0 0 28px; }
+.wb-step-no { color: var(--p-soft); margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+.wb-step-no b { color: var(--p-ink); font-size: 1.4rem; }
+.wb-progress { display: flex; gap: 6px; max-width: 180px; }
+.wb-progress span { flex: 1; height: 3px; border-radius: 2px; background: var(--p-line); transition: background-color 0.4s; }
+.wb-progress span.on { background: var(--p-ink); }
+.wb-block { min-height: 82vh; display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 40px 0; }
+.wb-motion .wb-block { opacity: 0.28; transition: opacity 0.5s ease; }
+.wb-motion .wb-block.on { opacity: 1; }
+.pitch .wb-text h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.05; margin: 0 0 12px; letter-spacing: -0.035em; }
+.wb-text p { color: var(--p-soft); font-size: 1.15rem; max-width: 46ch; margin: 0; }
+.wb-card { position: relative; padding: 18px; will-change: transform; color: var(--p-ink); background: none; }
+/* soft glow behind the picture that fades into the page (no box) */
+.wb-card::before { content: ''; position: absolute; inset: -12% -8%; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(45% 55% at 38% 45%, rgba(58,143,107,0.16), transparent 70%),
+    radial-gradient(40% 50% at 68% 60%, rgba(31,111,139,0.12), transparent 70%); filter: blur(8px); }
+.wb-card::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.6;
+  background-image: linear-gradient(color-mix(in srgb, var(--p-ink) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--p-ink) 6%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px; mask-image: radial-gradient(ellipse at center, #000 20%, transparent 68%); -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 68%); }
+.wb-svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+.wb-svg text { font-family: inherit; }
+.wd-key { fill: var(--p-soft); font-size: 11.5px; letter-spacing: 0.02em; }
+.wd-key.strong { fill: var(--p-ink); font-weight: 650; }
+/* 1: dial */
+.wd-tick { stroke: color-mix(in srgb, var(--p-ink) 16%, transparent); stroke-width: 1; }
+.wd-tick.major { stroke: color-mix(in srgb, var(--p-ink) 38%, transparent); stroke-width: 1.6; }
+.wd-spin { transform-origin: 200px 150px; }
+.wb-motion .built .wd-spin { animation: wb-spin 60s linear infinite; }
+.wd-track { fill: none; stroke: color-mix(in srgb, var(--p-ink) 7%, transparent); stroke-width: 14; }
+.wd-track.thin { stroke-width: 6; }
+.wb-arc { fill: none; stroke-linecap: round; }
+.wd-main { stroke-width: 14; }
+.wd-guess { stroke: color-mix(in srgb, var(--p-ink) 32%, transparent); stroke-width: 6; }
+.wd-num { fill: var(--p-ink); font-size: 52px; font-weight: 700; letter-spacing: -0.04em; }
+.wd-sub { fill: var(--p-soft); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+.wd-key-dot { fill: color-mix(in srgb, var(--p-ink) 32%, transparent); }
+/* 2: convergence */
+.wc-thread { fill: none; stroke-width: 1.2; opacity: 0.5; }
+.wc-flow { fill: none; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1.2 14; opacity: 0; }
+.wb-motion .built .wc-flow { opacity: 0.9; animation: wb-flow 2.4s linear infinite; }
+.wc-out { fill: none; stroke-width: 2.5; stroke-linecap: round; }
+.wc-core { fill: #2f7d5c; }
+.wc-pulse { fill: none; stroke: #3a8f6b; stroke-width: 1.5; opacity: 0; transform-origin: 300px 150px; }
+.wb-motion .built .wc-pulse { animation: wb-pulse 2.4s ease-out infinite; }
+/* 3: glass layers */
+.wl-lead { stroke: color-mix(in srgb, var(--p-ink) 28%, transparent); stroke-width: 1; stroke-dasharray: 2 3; }
+.wb-motion .built .wl-float { animation: wb-float 5s ease-in-out infinite; }
+@keyframes wb-spin { to { transform: rotate(360deg); } }
+@keyframes wb-flow { to { stroke-dashoffset: -30.4; } }
+@keyframes wb-pulse { 0% { opacity: 0.8; transform: scale(0.6); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes wb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 
 /* list → company page links */
 .pitch .p-open { margin-top: 16px; padding: 10px 18px; font-size: 0.95rem; }
@@ -301,10 +353,11 @@ main.pitch-page { max-width: none; margin: 0; padding: 0; }
 .zc-hint { color: var(--p-soft); font-size: 0.82rem; margin: 8px 0 0; }
 
 @media (max-width: 900px) {
-  .p-hero, .p-work { grid-template-columns: 1fr; }
+  .p-hero, .p-work, .wb { grid-template-columns: 1fr; }
+  .wb-pin { position: static; }
+  .wb-block { min-height: 0; }
   .p-hero { padding-top: 40px; gap: 32px; }
-  .p-proof, .p-how ol { grid-template-columns: 1fr; gap: 20px; }
-  .p-proof p { padding: 0; border-left: 0; }
+  .p-how ol { grid-template-columns: 1fr; gap: 20px; }
   .p-facts { grid-template-columns: 1fr; }
   .p-panel { position: static; }
   .dotfield-lanes b { font-size: 0.75rem; }
